@@ -1,0 +1,6 @@
+{
+  "name": "Nōwæh",
+  "description": "Nōwæh is a creative AI-assisted design studio and custom digital design marketplace. Bring your idea and we create a bespoke design around it.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
