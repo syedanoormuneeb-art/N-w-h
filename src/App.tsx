@@ -119,7 +119,6 @@ export default function App() {
                   <HeroSection
                     onCreateDesign={() => navigateTo('order')}
                     onExploreGallery={handleHeroExploreGallery}
-                    onInspectItem={(item) => setSelectedArtwork(item)}
                   />
 
                   <div ref={homeGalleryRef}>
