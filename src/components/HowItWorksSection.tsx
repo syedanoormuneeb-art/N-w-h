@@ -15,7 +15,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
   onStartOrder,
 }) => {
   return (
-    <section className={compact ? 'py-14 lg:py-20 border-t border-[#F1EAE4]/8' : 'py-12 lg:py-16'}>
+    <section className={compact ? 'py-12 lg:py-14 border-t border-[#F1EAE4]/8' : 'py-12 lg:py-16'}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 14 }}

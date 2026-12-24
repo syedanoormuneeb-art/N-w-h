@@ -17,7 +17,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
 
   return (
-    <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-24 overflow-hidden">
+    <section className="relative pt-7 pb-8 sm:pt-8 sm:pb-9 lg:pt-10 lg:pb-10 overflow-hidden">
       {/* Calm atmospheric studio warmth — zero harsh neon */}
       <div
         aria-hidden="true"

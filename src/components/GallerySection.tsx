@@ -36,7 +36,13 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       : filteredItems;
 
   return (
-    <section className="py-14 lg:py-20">
+    <section
+      className={
+        mode === 'home-preview'
+          ? 'pt-8 pb-12 sm:pt-9 lg:pt-10 lg:pb-14 border-t border-[#F1EAE4]/8'
+          : 'py-12 lg:py-16'
+      }
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -44,7 +50,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6"
         >
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-[#B88C9A] mb-2">
@@ -71,7 +77,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
         <div
           role="tablist"
           aria-label="Filter designs by category"
-          className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-8 border-b border-[#F1EAE4]/10"
+          className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-6 border-b border-[#F1EAE4]/10"
         >
           {PORTFOLIO_FILTERS.map((filter) => {
             const isSelected = activeFilter === filter;
