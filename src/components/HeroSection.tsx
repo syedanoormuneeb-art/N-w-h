@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, Volume2, VolumeX } from 'lucide-react';
 import { MotionAnchor, MotionButton } from './MotionButtons';
 import { WHATSAPP_DISPLAY, getGeneralInquiryWhatsAppUrl } from '../utils/whatsapp';
 
@@ -9,12 +9,32 @@ interface HeroSectionProps {
   onExploreGallery: () => void;
 }
 
-const HERO_SHOWCASE_VIDEO_SRC = '/videos/Design_studio_brand_showcase_video_0536c782.mp4';
+const HERO_SHOWCASE_VIDEO_SRC = '/videos/Nowaeh_brand_design_advertisement_71938ffd.mp4';
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onCreateDesign,
   onExploreGallery,
 }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+    }
+  }, []);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    const nextMuted = !isMuted;
+    if (video) {
+      video.muted = nextMuted;
+      if (!nextMuted && video.paused) {
+        video.play().catch(() => {});
+      }
+    }
+    setIsMuted(nextMuted);
+  };
 
   return (
     <section className="relative pt-7 pb-8 sm:pt-8 sm:pb-9 lg:pt-10 lg:pb-10 overflow-hidden">
@@ -96,15 +116,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           >
             <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#211F24] border border-[#F1EAE4]/12 ring-1 ring-[#B88C9A]/20 shadow-2xl shadow-black/40">
               <video
+                ref={videoRef}
                 src={HERO_SHOWCASE_VIDEO_SRC}
                 autoPlay
-                muted
+                muted={isMuted}
                 loop
                 playsInline
                 preload="auto"
-                aria-label="Nōwæh design studio showcase video"
+                aria-label="Nōwæh brand design advertisement video"
                 className="block w-full h-full object-contain"
               />
+              <motion.button
+                type="button"
+                onClick={toggleSound}
+                aria-label={isMuted ? 'Unmute video sound' : 'Mute video sound'}
+                aria-pressed={!isMuted}
+                title={isMuted ? 'Unmute sound' : 'Mute sound'}
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute bottom-3 left-3 sm:bottom-3.5 sm:left-3.5 z-10 w-9 h-9 rounded-full flex items-center justify-center bg-[#211F24]/75 backdrop-blur-md border border-[#F1EAE4]/18 hover:border-[#B88C9A]/65 hover:bg-[#302B32]/85 text-[#F1EAE4] hover:text-[#D9C9B8] shadow-lg shadow-black/30 cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B88C9A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#211F24]"
+              >
+                {isMuted ? (
+                  <VolumeX className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Volume2 className="w-4 h-4 text-[#B88C9A]" aria-hidden="true" />
+                )}
+              </motion.button>
             </div>
           </motion.div>
         </div>
